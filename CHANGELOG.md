@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+- Dark mode. The app follows Windows until you choose the other one with the button at the top right; that choice is remembered.
+- Moved from .NET 8 to .NET 10. `PortPatrol.exe` now needs the .NET 10 Desktop Runtime, `PortPatrol-selfcontained.exe` still needs nothing else.
+
 ## 1.1.0
 - Port column sorts numerically (1/1/2 before 1/1/10).
 - Convert a TRUNK port to ACCESS by setting an access VLAN (needs "Allow trunk and uplink ports"). Rollback restores the full trunk definition.

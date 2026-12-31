@@ -3,22 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Startup="App_Startup">
   <Application.Resources>
-    <SolidColorBrush x:Key="Orange" Color="#FF8300"/>
-    <SolidColorBrush x:Key="OrangeDark" Color="#E07400"/>
-    <SolidColorBrush x:Key="Dark" Color="#1E1E1E"/>
-    <SolidColorBrush x:Key="Panel" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Bg" Color="#F1F2F4"/>
-    <SolidColorBrush x:Key="Line" Color="#D9DCE0"/>
-    <SolidColorBrush x:Key="Muted" Color="#6B7077"/>
+    <ResourceDictionary>
+    <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Themes/Light.xaml"/></ResourceDictionary.MergedDictionaries>
     <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI"/></Style>
-    <Style TargetType="TextBox"><Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="Padding" Value="5,4"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/></Style>
-    <Style TargetType="PasswordBox"><Setter Property="Padding" Value="5,4"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/></Style>
-    <Style TargetType="ComboBox"><Setter Property="Padding" Value="5,4"/></Style>
     <Style TargetType="Button">
       <Setter Property="Padding" Value="14,6"/>
       <Setter Property="Margin" Value="0,0,8,0"/>
-      <Setter Property="Background" Value="#E6E8EB"/>
-      <Setter Property="Foreground" Value="#222"/>
+      <Setter Property="Background" Value="{DynamicResource ButtonBg}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ButtonText}"/>
       <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
@@ -36,7 +28,7 @@
       </Setter>
     </Style>
     <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="{StaticResource Orange}"/>
+      <Setter Property="Background" Value="{DynamicResource Orange}"/>
       <Setter Property="Foreground" Value="White"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
@@ -45,9 +37,10 @@
       <Setter Property="Foreground" Value="White"/>
     </Style>
     <Style x:Key="Caption" TargetType="TextBlock">
-      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
       <Setter Property="FontSize" Value="11"/>
       <Setter Property="Margin" Value="0,10,0,3"/>
     </Style>
+    </ResourceDictionary>
   </Application.Resources>
 </Application>

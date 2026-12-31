@@ -58,6 +58,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Theme.Dress(this, "Bg");
+        Theme.Changed += ShowThemeButton;
+        ShowThemeButton();
         _portsView = CollectionViewSource.GetDefaultView(_ports);
         _portsView.Filter = PortFilter;
         GrdPorts.ItemsSource = _portsView;
@@ -127,6 +130,9 @@ public partial class MainWindow : Window
         SettingsView.Visibility = Visibility.Visible;
     }
 
+    void ShowThemeButton() => BtnTheme.Content = Theme.IsDark ? "Light" : "Dark";
+    void BtnTheme_Click(object sender, RoutedEventArgs e) => Theme.Toggle();
+
     void BtnAbout_Click(object sender, RoutedEventArgs e)
     {
         var asm = System.Reflection.Assembly.GetExecutingAssembly();
@@ -148,8 +154,9 @@ public partial class MainWindow : Window
         var w = new Window
         {
             Title = "About PortPatrol", Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner, SizeToContent = SizeToContent.Height,
-            Width = 380, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, Background = (System.Windows.Media.Brush)FindResource("Dark"), Content = panel
+            Width = 380, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, Content = panel
         };
+        Theme.Dress(w, "Dark");
         ok.Click += (_, _) => w.Close();
         w.ShowDialog();
     }
@@ -723,7 +730,8 @@ public partial class MainWindow : Window
     // ---------- confirm dialog ----------
     bool ConfirmCount(string text, int n)
     {
-        var w = new Window { Title = "Confirm", Owner = this, Width = 440, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, ResizeMode = ResizeMode.NoResize, Background = (System.Windows.Media.Brush)FindResource("Bg") };
+        var w = new Window { Title = "Confirm", Owner = this, Width = 440, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, ResizeMode = ResizeMode.NoResize };
+        Theme.Dress(w, "Bg");
         var tb = new TextBox { Margin = new Thickness(0, 8, 0, 14) };
         var ok = new Button { Content = "Confirm", IsEnabled = false, IsDefault = true, Style = (Style)FindResource("Primary") };
         var cancel = new Button { Content = "Cancel", IsCancel = true };
