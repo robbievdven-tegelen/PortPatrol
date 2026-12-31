@@ -12,6 +12,7 @@ public partial class App : Application
     private async void App_Startup(object sender, StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        Theme.Start();
         Window? splash = null;
         try { splash = BuildSplash(); splash.Show(); await Task.Delay(1400); }
         catch { /* splash is cosmetic only */ }

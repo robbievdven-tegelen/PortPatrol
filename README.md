@@ -1,6 +1,6 @@
 # PortPatrol
 
-PortPatrol is a Windows desktop app (WPF, .NET 8, C#) to view and change port settings of Aruba CX switches through the HPE Aruba Networking Central (Aruba New Central) Configuration API.
+PortPatrol is a Windows desktop app (WPF, .NET 10, C#) to view and change port settings of Aruba CX switches through the HPE Aruba Networking Central (Aruba New Central) Configuration API.
 
 > Unofficial tool. Not affiliated with, endorsed by or supported by Hewlett Packard Enterprise. "Aruba" and "HPE" are trademarks of their respective owners. It uses an alpha API that can change without notice. Use at your own risk and test on a non-critical switch first.
 
@@ -10,6 +10,7 @@ PortPatrol is a Windows desktop app (WPF, .NET 8, C#) to view and change port se
 - Mass change on multiple ports of one switch: admin state, access VLAN, BPDU guard, root guard, admin edge port, loop protect (TX_DISABLE), PoE on or off, and LAG membership (leave, join or create a LAG).
 - Dry run (live read, no write), Apply (only after a matching dry run, confirmed by typing the port count, snapshot before each write, readback verification, stops at the first problem), Refresh and Rollback from a snapshot file.
 - Guards: trunk ports and ports whose description looks like an uplink (UL, uplink, LAG, backbone) are skipped unless you tick "Allow trunk and uplink ports". The access VLAN is only applied to ACCESS ports.
+- Light and dark. The app follows Windows until you choose the other one with the button at the top right.
 
 ## Code signing
 The releases are not code signed. An application to the SignPath Foundation was declined because the project is still too new, and will be repeated when the project has more public visibility. Verify each download with `SHA256SUMS.txt`, see "Windows security warnings".
@@ -20,7 +21,7 @@ The releases are not code signed. An application to the SignPath Foundation was 
 MIT, see `LICENSE`.
 
 ## Requirements
-- Windows 10 or 11 and the .NET 8 Desktop Runtime (or build the self contained variant).
+- Windows 10 or 11 and the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (or build the self contained variant).
 - An Aruba New Central API client with permission to read monitoring data and write the network configuration. Classic Aruba Central is not supported.
 - The base URL of your Central cluster (see "Finding your base URL" on the HPE Aruba Networking developer hub).
 
@@ -32,7 +33,7 @@ PortPatrol is not code signed. Windows can therefore treat `PortPatrol.exe` as a
 Check the SHA256 of the file against `SHA256SUMS.txt` published with the release before you start it. You can also build it yourself, see "Build".
 
 ## Build
-Install the .NET 8 SDK and run `build.cmd`, or `dotnet publish src -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true`.
+Install the .NET 10 SDK and run `build.cmd`, or `dotnet publish src -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true`.
 
 ## Use
 1. Start the app, enter the base URL, client ID and client secret. "Remember" stores the secret encrypted with Windows DPAPI for the current Windows user only.
@@ -42,6 +43,7 @@ Install the .NET 8 SDK and run `build.cmd`, or `dotnet publish src -c Release -r
 
 ## Files on your PC
 - `%AppData%\PortPatrol\settings.json` (optional remembered sign in, encrypted with Windows DPAPI). The device function per switch is kept in memory only and is forgotten when the app closes.
+- `%AppData%\PortPatrol\theme.txt` (only when you chose another appearance than Windows): the word Light or Dark.
 - `%LocalAppData%\PortPatrol\Runs` with logs and rollback snapshots (JSONL).
 
 ## Known limits
